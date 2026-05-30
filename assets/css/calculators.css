@@ -1,0 +1,115 @@
+/* Spectre — Calculators */
+.calc-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-2);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.calc-tab {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-btn);
+  color: var(--color-text-muted);
+  font-family: var(--font-family);
+  font-weight: 600;
+  font-size: max(12px, 0.875rem);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.calc-tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.calc-tab.is-active {
+  background-color: rgba(200, 255, 0, 0.1);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.calc-panel {
+  display: none;
+}
+
+.calc-panel.is-active {
+  display: block;
+}
+
+.calc-layout {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .calc-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.calc-result {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+  text-align: center;
+}
+
+.calc-result__value {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-heading);
+  margin-bottom: var(--space-1);
+}
+
+.calc-result__label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.bmi-indicator {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--radius-badge);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-2);
+}
+
+.bmi-underweight { background: rgba(110, 181, 255, 0.2); color: #6eb5ff; }
+.bmi-normal { background: rgba(68, 255, 136, 0.15); color: #44ff88; }
+.bmi-overweight { background: rgba(255, 200, 0, 0.15); color: #ffc800; }
+.bmi-obese { background: rgba(255, 68, 68, 0.15); color: #ff4444; }
+
+.macro-chart-wrap {
+  position: relative;
+  height: 220px;
+  margin-top: var(--space-3);
+}
+
+.macro-breakdown {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  text-align: left;
+}
+
+.macro-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.macro-row span:last-child {
+  color: var(--color-accent);
+  font-weight: 600;
+}

@@ -1,0 +1,108 @@
+/* Spectre — Animation Library */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-48px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(48px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseRed {
+  0%, 100% { box-shadow: 0 0 0 0 var(--color-accent-glow); }
+  50%       { box-shadow: 0 0 0 8px transparent; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes progressFill {
+  from { width: 0%; }
+  to   { width: var(--target-width, 100%); }
+}
+
+/* Scroll-triggered classes wrapped in prefers-reduced-motion media query */
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-up {
+    animation: fadeUp 0.6s var(--ease-out) forwards;
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.4s var(--ease-out) forwards;
+  }
+  .animate-slide-left {
+    animation: slideInLeft 0.5s var(--ease-out) forwards;
+  }
+  .animate-slide-right {
+    animation: slideInRight 0.5s var(--ease-out) forwards;
+  }
+  .animate-scale-in {
+    animation: scaleIn 0.35s var(--ease-spring) forwards;
+  }
+  .animate-pulse-red {
+    animation: pulseRed 2s infinite ease-in-out;
+  }
+
+  /* Scroll Observer Target hooks */
+  .animate-on-scroll {
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+  .animate-on-scroll.is-visible {
+    animation: fadeUp 0.6s var(--ease-out) var(--delay, 0ms) forwards;
+  }
+
+  /* Progress bar Observer Target hooks */
+  .animate-progress .progress-bar__fill {
+    width: 0% !important;
+  }
+  .animate-progress.is-visible .progress-bar__fill {
+    animation: progressFill 1s var(--ease-out) var(--delay, 0ms) forwards;
+  }
+}
+
+/* Skeleton Screens Shimmer Utility */
+.skeleton {
+  background-color: var(--color-card);
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  min-height: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.03) 25%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 75%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+    pointer-events: none;
+  }
+}

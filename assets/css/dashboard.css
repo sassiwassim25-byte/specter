@@ -1,0 +1,195 @@
+/* Spectre — Dashboard */
+
+/* ── Page header ─────────────────────────────────────────── */
+.dashboard-page-header {
+  margin-bottom: var(--space-4);
+}
+
+.dashboard-page-header h1 {
+  font-size: var(--font-size-page-title);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+/* ── Stat bar ────────────────────────────────────────────── */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-card {
+  background: var(--gradient-card);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  padding: 20px var(--space-3);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stat-card__label {
+  font-family: var(--font-body);
+  font-size: var(--font-size-micro);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+  margin-bottom: 8px;
+}
+
+.stat-card__value {
+  font-family: var(--font-display);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--color-text);
+  margin-bottom: 0;
+  /* Numeric values get accent colour via .text-accent */
+}
+
+/* ── Recommendations card ────────────────────────────────── */
+.recommendation-card {
+  background-color: var(--color-accent-dim);
+  border-color: var(--color-accent);
+  border-left: 4px solid var(--color-accent);
+  margin-bottom: var(--space-3);
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.recommendation-card::before {
+  content: '💡';
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.recommendation-card h2 {
+  font-size: var(--font-size-card-heading);
+  margin-bottom: 4px;
+  color: var(--color-text);
+}
+
+.recommendation-card p {
+  margin-bottom: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+}
+
+/* ── Quick links row ─────────────────────────────────────── */
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+}
+
+/* ── Main two-column grid ────────────────────────────────── */
+.dashboard-grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-grid__wide {
+    grid-column: span 2;
+  }
+}
+
+/* ── Recent workouts list ────────────────────────────────── */
+.workout-list-item {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--color-border);
+  transition: border-color var(--transition-fast),
+              background-color var(--transition-fast),
+              transform var(--transition-fast);
+  border-radius: 4px;
+  margin-bottom: 2px;
+}
+
+.workout-list-item:last-child {
+  border-bottom: none;
+}
+
+.workout-list-item:hover {
+  border-left-color: var(--color-accent);
+  background-color: var(--color-accent-dim);
+  transform: translateX(4px);
+}
+
+.workout-list-item__title {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: var(--font-size-body);
+  color: var(--color-text);
+  margin-bottom: 2px;
+}
+
+/* ── Chart container ─────────────────────────────────────── */
+.chart-wrap {
+  position: relative;
+  height: 200px;
+  margin-top: var(--space-2);
+}
+
+/* ── Skill mini grid ─────────────────────────────────────── */
+.skill-mini-grid {
+  gap: var(--space-2);
+}
+
+.skill-mini {
+  background: transparent;
+}
+
+.skill-mini__name {
+  font-family: var(--font-display);
+  font-size: var(--font-size-card-heading);
+  color: var(--color-text);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Reuse progress-bar from global but rename for skill mini */
+.skill-mini__bar {
+  height: 6px;
+  background-color: var(--color-border);
+  border-radius: var(--radius-progress);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.skill-mini__fill {
+  height: 100%;
+  background: var(--gradient-red);
+  border-radius: var(--radius-progress);
+  transition: width 1s var(--ease-out);
+}
+
+.skill-mini__stage {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  margin-bottom: 0;
+}

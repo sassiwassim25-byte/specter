@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+
+/* Spectre — Design tokens */
+:root {
+  /* Colors */
+  --color-bg:             #080808;   /* near black, page background */
+  --color-surface:        #0f0f0f;   /* section backgrounds */
+  --color-card:           #141414;   /* cards, inputs, modals */
+  --color-card-hover:     #1a1a1a;   /* card hover state */
+  --color-border:         #1f1f1f;   /* subtle borders */
+  --color-border-active:  #3a0000;   /* active/focused borders */
+
+  --color-accent:         #e8000d;   /* primary red — main CTA */
+  --color-accent-dark:    #a30009;   /* hover state for red */
+  --color-accent-glow:    rgba(232, 0, 13, 0.15); /* red glow/shadow */
+  --color-accent-dim:     rgba(232, 0, 13, 0.08); /* subtle red tint */
+
+  --color-text:           #f5f5f5;   /* primary text */
+  --color-text-muted:     #666666;   /* secondary text */
+  --color-text-dim:       #333333;   /* disabled/placeholder */
+
+  --color-success:        #22c55e;
+  --color-warning:        #f59e0b;
+  --color-danger:         #e8000d;
+
+  /* Gradients */
+  --gradient-red:     linear-gradient(135deg, #e8000d 0%, #6b0004 100%);
+  --gradient-dark:    linear-gradient(180deg, #141414 0%, #080808 100%);
+  --gradient-card:    linear-gradient(145deg, #1a1a1a 0%, #0f0f0f 100%);
+  --gradient-hero:    linear-gradient(135deg, #0f0000 0%, #080808 60%, #1a0000 100%);
+
+  /* Typography Scale */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+
+  /* Font sizes from redesign specs */
+  --font-size-hero:            clamp(3.5rem, 8vw, 6rem); /* 96px target */
+  --font-size-page-title:      clamp(2.5rem, 6vw, 4rem); /* 64px target */
+  --font-size-section-heading: clamp(2rem, 4vw, 3rem);   /* 48px target */
+  --font-size-card-heading:    1.5rem;                   /* 24px target */
+  --font-size-body-large:      1.125rem;                 /* 18px target */
+  --font-size-body:            1rem;                     /* 16px target */
+  --font-size-small:           0.8125rem;                /* 13px target */
+  --font-size-micro:           0.6875rem;                /* 11px target */
+
+  /* Border radius specs */
+  --radius-card:     16px;
+  --radius-btn:      4px;     /* sharp, athletic feel */
+  --radius-badge:    3px;
+  --radius-input:    8px;
+  --radius-progress: 2px;     /* sharp */
+
+  /* Shadows specs */
+  --shadow-card:          0 4px 24px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover:    0 8px 40px rgba(0, 0, 0, 0.6), 0 0 20px var(--color-accent-glow);
+  --shadow-btn-glow:      0 4px 20px var(--color-accent-glow);
+  --shadow-inset-surface: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  /* Spacing Scale (8px base) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+
+  /* Layout Sizing */
+  --max-width:     1200px;
+  --navbar-height: 72px;
+
+  /* Breakpoints */
+  --bp-tablet:  768px;
+  --bp-desktop: 1024px;
+
+  /* Timing & Easing curves */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-sharp:  cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Helper shorthands */
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 250ms var(--ease-out);
+  --transition-slow: 400ms var(--ease-out);
+}
